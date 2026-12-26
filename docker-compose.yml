@@ -14,7 +14,7 @@ services:
       - SYS_ADMIN
     environment:
       - POSTGRES_USER=admin
-      - POSTGRES_PASSWORD=password
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?Missing POSTGRES_PASSWORD}
       - POSTGRES_SERVER=db
       - POSTGRES_PORT=5432
       - POSTGRES_DB=restaurant
@@ -24,7 +24,7 @@ services:
       - pg_volume:/var/lib/postgresql/data/
     environment:
       - POSTGRES_USER=admin
-      - POSTGRES_PASSWORD=password
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?Missing POSTGRES_PASSWORD}
       - POSTGRES_DB=restaurant
       - PGDATA=/var/lib/postgresql/data/pgdata
     healthcheck:
