@@ -5,6 +5,7 @@
 #           chờ DB sẵn sàng -> chạy web API -> chờ API trả 200 -> public port 8091.
 
 set -u
+: "${POSTGRES_PASSWORD:?Missing POSTGRES_PASSWORD}"
 cd "$(dirname "$0")"
 
 fail() { echo "THẤT BẠI: $1"; exit 1; }
@@ -24,7 +25,7 @@ fi
 echo "=== [3/6] Khởi động database ==="
 docker run -d --name dvdb --network host \
   -e POSTGRES_USER=admin \
-  -e POSTGRES_PASSWORD=labpass123 \
+  -e POSTGRES_PASSWORD \
   -e POSTGRES_DB=restaurant \
   postgres:15.4-alpine || fail "khởi động database"
 
@@ -45,7 +46,7 @@ done
 echo "=== [4/6] Khởi động web API ==="
 docker run -d --name dvweb --network host \
   -e POSTGRES_USER=admin \
-  -e POSTGRES_PASSWORD=labpass123 \
+  -e POSTGRES_PASSWORD \
   -e POSTGRES_SERVER=localhost \
   -e POSTGRES_PORT=5432 \
   -e POSTGRES_DB=restaurant \
